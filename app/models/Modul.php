@@ -4,7 +4,7 @@
  */
 
 class Modul extends Model {
-    protected $table = 'modul';
+    public $table = 'modul';
     protected $primaryKey = 'id_modul';
     
     /**

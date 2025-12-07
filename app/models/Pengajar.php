@@ -4,7 +4,7 @@
  */
 
 class Pengajar extends Model {
-    protected $table = 'pengajar';
+    public $table = 'pengajar';
     protected $primaryKey = 'id_pengajar';
     
     /**
@@ -34,5 +34,27 @@ class Pengajar extends Model {
         
         $stmt = $this->query($sql, [$id]);
         return $stmt->fetch();
+    }
+    
+    /**
+     * Update pengajar profile
+     */
+    public function updateProfile($id, $data) {
+        $updateData = [];
+        
+        if (isset($data['nama'])) {
+            $updateData['nama'] = $data['nama'];
+        }
+        if (isset($data['email'])) {
+            $updateData['email'] = $data['email'];
+        }
+        if (isset($data['telepon'])) {
+            $updateData['telepon'] = $data['telepon'];
+        }
+        if (isset($data['keahlian'])) {
+            $updateData['keahlian'] = $data['keahlian'];
+        }
+        
+        return $this->update($id, $updateData);
     }
 }

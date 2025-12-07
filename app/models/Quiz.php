@@ -4,7 +4,7 @@
  */
 
 class Quiz extends Model {
-    protected $table = 'kuis';
+    public $table = 'kuis';
     protected $primaryKey = 'id_kuis';
     
     /**

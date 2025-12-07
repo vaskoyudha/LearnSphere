@@ -54,7 +54,7 @@ class PesertaDashboardController extends Controller {
      * Get user badges
      */
     private function getUserBadges($userId) {
-        $sql = "SELECT b.*, pb.tanggal_diperoleh, pb.poin_saat_diperoleh
+        $sql = "SELECT b.*, pb.tanggal_diperoleh
                 FROM badge b
                 JOIN pencapaian_badge pb ON b.id_badge = pb.id_badge
                 WHERE pb.id_peserta = ?
@@ -68,11 +68,13 @@ class PesertaDashboardController extends Controller {
      * Get recent activity
      */
     private function getRecentActivity($userId) {
-        $sql = "SELECT 'module' as type, m.nama_modul as title, am.tanggal_selesai as date
-                FROM akses_modul am
-                JOIN modul m ON am.id_modul = m.id_modul
-                WHERE am.id_peserta = ? AND am.is_completed = 1
-                ORDER BY am.tanggal_selesai DESC
+        // Get recent completed modules
+        $sql = "SELECT 'module' as type, m.nama_modul as title, pm.waktu_selesai as date
+                FROM progress_modul pm
+                JOIN modul m ON pm.id_modul = m.id_modul
+                JOIN pendaftaran pend ON pm.id_pendaftaran = pend.id_pendaftaran
+                WHERE pend.id_peserta = ? AND pm.status_selesai = 1
+                ORDER BY pm.waktu_selesai DESC
                 LIMIT 5";
         
         $stmt = $this->pesertaModel->query($sql, [$userId]);

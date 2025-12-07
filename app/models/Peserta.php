@@ -4,7 +4,7 @@
  */
 
 class Peserta extends Model {
-    protected $table = 'peserta';
+    public $table = 'peserta';
     protected $primaryKey = 'id_peserta';
     
     /**
@@ -54,5 +54,24 @@ class Peserta extends Model {
         }
         
         $this->update($id, ['level' => $level]);
+    }
+    
+    /**
+     * Update peserta profile
+     */
+    public function updateProfile($id, $data) {
+        $updateData = [];
+        
+        if (isset($data['nama'])) {
+            $updateData['nama'] = $data['nama'];
+        }
+        if (isset($data['email'])) {
+            $updateData['email'] = $data['email'];
+        }
+        if (isset($data['telepon'])) {
+            $updateData['telepon'] = $data['telepon'];
+        }
+        
+        return $this->update($id, $updateData);
     }
 }

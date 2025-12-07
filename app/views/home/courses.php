@@ -4,7 +4,7 @@
 <section class="page-hero">
     <div class="container">
         <div class="hero-content-small">
-            <h1 class="hero-title-small">Jelajahi <span class="gradient-text">Kursus</span></h1>
+            <h1 class="hero-title-small">Jelajahi <span class="hero-title-accent">Kursus</span></h1>
             <p class="hero-subtitle-small">Temukan kursus yang tepat untuk meningkatkan keterampilan Anda</p>
         </div>
     </div>
@@ -150,33 +150,74 @@
 
 <style>
 .page-hero {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 50%, #9333ea 100%);
     padding: var(--spacing-3xl) 0;
     margin-bottom: var(--spacing-2xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+    opacity: 0.3;
 }
 
 .hero-content-small {
     text-align: center;
     color: white;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-title-small {
     font-size: 3rem;
+    font-weight: 800;
     margin-bottom: var(--spacing-md);
     color: white;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.hero-title-accent {
+    color: rgba(255, 255, 255, 0.98);
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    display: inline-block;
+}
+
+.hero-title-accent::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 1px;
+    opacity: 0.6;
 }
 
 .hero-subtitle-small {
     font-size: 1.25rem;
-    opacity: 0.95;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
 }
 
 .filter-section {
     background: white;
     padding: var(--spacing-xl);
     border-radius: var(--radius-2xl);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
     margin-bottom: var(--spacing-xl);
+    border: 1px solid var(--color-gray-200);
 }
 
 .search-box {
@@ -186,26 +227,29 @@
 
 .search-box i {
     position: absolute;
-    left: 1rem;
+    left: 1.25rem;
     top: 50%;
     transform: translateY(-50%);
     color: var(--color-gray-400);
     font-size: 1.125rem;
+    z-index: 1;
 }
 
 .search-input {
     width: 100%;
-    padding: 1rem 1rem 1rem 3rem;
+    padding: 1rem 1rem 1rem 3.5rem;
     border: 2px solid var(--color-gray-300);
     border-radius: var(--radius-xl);
     font-size: 1rem;
     transition: all var(--transition-fast);
+    background: var(--color-gray-50);
 }
 
 .search-input:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px var(--color-primary-lighter);
+    background: white;
+    box-shadow: 0 0 0 4px var(--color-primary-lighter);
 }
 
 .filter-group {
@@ -215,29 +259,43 @@
 }
 
 .filter-select {
-    padding: 0.75rem 1rem;
+    padding: 0.875rem 1rem;
     border: 2px solid var(--color-gray-300);
     border-radius: var(--radius-lg);
     font-size: 0.9375rem;
     background: white;
     cursor: pointer;
     transition: all var(--transition-fast);
+    font-weight: 500;
+}
+
+.filter-select:hover {
+    border-color: var(--color-primary-light);
 }
 
 .filter-select:focus {
     outline: none;
     border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-lighter);
 }
 
 .results-info {
     margin-bottom: var(--spacing-lg);
     color: var(--color-gray-700);
+    font-size: 1rem;
+    padding: var(--spacing-sm) 0;
+}
+
+.results-info strong {
+    color: var(--color-primary);
+    font-size: 1.125rem;
 }
 
 .free-badge {
     position: absolute;
     top: var(--spacing-md);
     left: var(--spacing-md);
+    z-index: 2;
 }
 
 .instructor-rating {
@@ -246,12 +304,18 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
+    margin-top: var(--spacing-xs);
+}
+
+.instructor-rating .text-warning {
+    color: var(--color-warning);
 }
 
 .course-price-section {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
+    gap: var(--spacing-sm);
 }
 
 @media (max-width: 1024px) {
@@ -267,6 +331,10 @@
     
     .filter-group {
         grid-template-columns: 1fr;
+    }
+    
+    .filter-section {
+        padding: var(--spacing-lg);
     }
 }
 </style>

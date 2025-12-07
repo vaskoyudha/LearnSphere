@@ -5,7 +5,7 @@
 
 class Model {
     protected $db;
-    protected $table;
+    public $table;
     protected $primaryKey = 'id';
     
     public function __construct() {
@@ -32,8 +32,12 @@ class Model {
     /**
      * Find records by column value
      */
-    public function where($column, $value) {
-        $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE {$column} = ?");
+    public function where($column, $value, $orderBy = null) {
+        $sql = "SELECT * FROM {$this->table} WHERE {$column} = ?";
+        if ($orderBy) {
+            $sql .= " ORDER BY {$orderBy}";
+        }
+        $stmt = $this->db->prepare($sql);
         $stmt->execute([$value]);
         return $stmt->fetchAll();
     }

@@ -4,7 +4,7 @@
  */
 
 class Badge extends Model {
-    protected $table = 'badge';
+    public $table = 'badge';
     protected $primaryKey = 'id_badge';
     
     /**

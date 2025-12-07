@@ -1,0 +1,22 @@
+{
+    "name": "learnsphere/platform",
+    "description": "LearnSphere - Your Universe of Knowledge",
+    "type": "project",
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "": "app/"
+        },
+        "files": [
+            "app/core/Router.php",
+            "app/core/Controller.php",
+            "app/core/Model.php",
+            "app/core/Session.php",
+            "app/core/Auth.php",
+            "app/core/CSRF.php",
+            "app/core/Validator.php"
+        ]
+    }
+}

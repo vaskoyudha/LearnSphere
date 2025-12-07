@@ -159,10 +159,11 @@ class PesertaModuleController extends Controller {
         $module = $this->modulModel->find($moduleId);
         
         // 1. Check enrollment
-        $enrollment = $this->pendaftaranModel->db->query(
+        $stmt = $this->pendaftaranModel->query(
             "SELECT * FROM pendaftaran WHERE id_peserta = ? AND id_kursus = ? AND status_verifikasi = 'verified'",
             [Auth::id(), $module['id_kursus']]
-        )->fetch();
+        );
+        $enrollment = $stmt->fetch();
         
         if (!$enrollment) {
             return false;
@@ -187,10 +188,11 @@ class PesertaModuleController extends Controller {
         $module = $this->modulModel->find($moduleId);
         
         // Check enrollment
-        $enrollment = $this->pendaftaranModel->db->query(
+        $stmt = $this->pendaftaranModel->query(
             "SELECT * FROM pendaftaran WHERE id_peserta = ? AND id_kursus = ? AND status_verifikasi = 'verified'",
             [Auth::id(), $module['id_kursus']]
-        )->fetch();
+        );
+        $enrollment = $stmt->fetch();
         
         if (!$enrollment) {
             return 'Anda belum terdaftar di kursus ini';

@@ -4,7 +4,7 @@
  */
 
 class Kategori extends Model {
-    protected $table = 'kategori';
+    public $table = 'kategori';
     protected $primaryKey = 'id_kategori';
     
     /**

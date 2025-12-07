@@ -95,4 +95,72 @@ class PengajarDashboardController extends Controller {
         $stmt = $this->pengajarModel->query($sql, [$instructorId]);
         return $stmt->fetch();
     }
+    
+    /**
+     * Students page - list all students enrolled in instructor courses
+     */
+    public function students() {
+        $userId = Auth::id();
+        
+        // Get all students from instructor courses
+        $sql = "SELECT DISTINCT p.*, COUNT(DISTINCT pend.id_kursus) as total_courses_enrolled,
+                AVG(pend.progress_belajar) as avg_progress
+                FROM peserta p
+                JOIN pendaftaran pend ON p.id_peserta = pend.id_peserta
+                JOIN kursus k ON pend.id_kursus = k.id_kursus
+                WHERE k.id_pengajar = ? AND pend.status_verifikasi = 'verified'
+                GROUP BY p.id_peserta
+                ORDER BY pend.tanggal_daftar DESC";
+        
+        $stmt = $this->pengajarModel->query($sql, [$userId]);
+        $students = $stmt->fetchAll();
+        
+        // Get instructor courses for filtering
+        $myCourses = $this->kursusModel->where('id_pengajar', $userId);
+        
+        $this->view('pengajar/students', [
+            'students' => $students,
+            'courses' => $myCourses
+        ]);
+    }
+    
+    /**
+     * Revenue page - show earnings and transactions
+     */
+    public function revenue() {
+        $userId = Auth::id();
+        
+        // Get detailed revenue data
+        $sql = "SELECT t.*, k.nama_kursus, p.nama as nama_peserta, pend.tanggal_daftar
+                FROM transaksi t
+                JOIN pendaftaran pend ON t.id_pendaftaran = pend.id_pendaftaran
+                JOIN kursus k ON pend.id_kursus = k.id_kursus
+                JOIN peserta p ON pend.id_peserta = p.id_peserta
+                WHERE k.id_pengajar = ?
+                ORDER BY t.tanggal_dibuat DESC";
+        
+        $stmt = $this->pengajarModel->query($sql, [$userId]);
+        $transactions = $stmt->fetchAll();
+        
+        // Calculate revenue stats
+        $totalRevenue = 0;
+        $verifiedRevenue = 0;
+        $pendingRevenue = 0;
+        
+        foreach ($transactions as $t) {
+            if ($t['status_pembayaran'] == 'verified') {
+                $verifiedRevenue += $t['jumlah_pembayaran'];
+            } elseif ($t['status_pembayaran'] == 'pending') {
+                $pendingRevenue += $t['jumlah_pembayaran'];
+            }
+            $totalRevenue += $t['jumlah_pembayaran'];
+        }
+        
+        $this->view('pengajar/revenue', [
+            'transactions' => $transactions,
+            'totalRevenue' => $totalRevenue,
+            'verifiedRevenue' => $verifiedRevenue,
+            'pendingRevenue' => $pendingRevenue
+        ]);
+    }
 }

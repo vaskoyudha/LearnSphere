@@ -10,7 +10,7 @@
                     <span class="logo-tagline">Your Universe of Knowledge</span>
                 </div>
             </a>
-            
+
             <!-- Navigation Links -->
             <div class="navbar-menu">
                 <a href="<?= base_url() ?>" class="nav-link">Home</a>
@@ -18,7 +18,7 @@
                 <a href="<?= base_url('/categories') ?>" class="nav-link">Kategori</a>
                 <a href="<?= base_url('/about') ?>" class="nav-link">Tentang</a>
             </div>
-            
+
             <!-- Auth Buttons -->
             <div class="navbar-actions">
                 <?php if (Auth::check()): ?>
@@ -56,7 +56,7 @@
                     <a href="<?= base_url('/register') ?>" class="btn btn-primary btn-sm">Daftar</a>
                 <?php endif; ?>
             </div>
-            
+
             <!-- Mobile Menu Toggle -->
             <button class="mobile-menu-toggle">
                 <i class="fas fa-bars"></i>

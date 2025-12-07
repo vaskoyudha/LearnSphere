@@ -96,8 +96,8 @@
                         <?php foreach ($activeCourses as $course): ?>
                         <div class="my-course-card">
                             <div class="course-thumbnail">
-                                <?php if ($course['thumbnail']): ?>
-                                    <img src="<?= asset('uploads/courses/' . $course['thumbnail']) ?>" alt="<?= e($course['nama_kursus']) ?>">
+                                <?php if (!empty($course['gambar_thumbnail'])): ?>
+                                    <img src="<?= asset('uploads/courses/' . $course['gambar_thumbnail']) ?>" alt="<?= e($course['nama_kursus']) ?>">
                                 <?php else: ?>
                                     <div class="course-thumbnail-placeholder">
                                         <i class="fas fa-book-open"></i>
@@ -163,8 +163,8 @@
                             </div>
                             
                             <div class="course-thumbnail">
-                                <?php if ($course['thumbnail']): ?>
-                                    <img src="<?= asset('uploads/courses/' . $course['thumbnail']) ?>" alt="<?= e($course['nama_kursus']) ?>">
+                                <?php if (!empty($course['gambar_thumbnail'])): ?>
+                                    <img src="<?= asset('uploads/courses/' . $course['gambar_thumbnail']) ?>" alt="<?= e($course['nama_kursus']) ?>">
                                 <?php else: ?>
                                     <div class="course-thumbnail-placeholder">
                                         <i class="fas fa-book-open"></i>
@@ -215,8 +215,8 @@
                             </div>
                             
                             <div class="course-thumbnail">
-                                <?php if ($course['thumbnail']): ?>
-                                    <img src="<?= asset('uploads/courses/' . $course['thumbnail']) ?>" alt="<?= e($course['nama_kursus']) ?>">
+                                <?php if (!empty($course['gambar_thumbnail'])): ?>
+                                    <img src="<?= asset('uploads/courses/' . $course['gambar_thumbnail']) ?>" alt="<?= e($course['nama_kursus']) ?>">
                                 <?php else: ?>
                                     <div class="course-thumbnail-placeholder">
                                         <i class="fas fa-book-open"></i>

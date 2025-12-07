@@ -4,7 +4,7 @@
  */
 
 class Kursus extends Model {
-    protected $table = 'kursus';
+    public $table = 'kursus';
     protected $primaryKey = 'id_kursus';
     
     /**

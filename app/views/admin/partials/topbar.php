@@ -1,6 +1,6 @@
 <header class="admin-topbar">
     <div class="topbar-left">
-        <h1 class="page-title"><?= $title ?? 'Dashboard' ?></h1>
+        <h1 class="page-title"><?= $pageTitle ?? 'Admin Panel' ?></h1>
     </div>
     
     <div class="topbar-right">

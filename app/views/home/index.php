@@ -176,8 +176,8 @@
             <?php foreach ($featuredCourses as $course): ?>
             <div class="course-card">
                 <div class="course-thumbnail">
-                    <?php if ($course['thumbnail']): ?>
-                        <img src="<?= asset('uploads/courses/' . $course['thumbnail']) ?>" alt="<?= e($course['nama_kursus']) ?>">
+                    <?php if (!empty($course['gambar_thumbnail'])): ?>
+                        <img src="<?= asset('uploads/courses/' . $course['gambar_thumbnail']) ?>" alt="<?= e($course['nama_kursus']) ?>">
                     <?php else: ?>
                         <div class="course-thumbnail-placeholder">
                             <i class="fas fa-book-open"></i>
@@ -286,7 +286,7 @@
                     <i class="fas fa-rocket"></i>
                     Mulai Belajar Gratis
                 </a>
-                <a href="<?= base_url('/about') ?>" class="btn btn-outline btn-lg" style="border-color: white; color: white;">
+                <a href="<?= base_url('/about') ?>" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.5); color: white; background: rgba(255,255,255,0.1);">
                     <i class="fas fa-info-circle"></i>
                     Pelajari Lebih Lanjut
                 </a>

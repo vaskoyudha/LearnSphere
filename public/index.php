@@ -35,14 +35,23 @@ require_once APP_PATH . '/models/Kursus.php';
 require_once APP_PATH . '/models/Modul.php';
 require_once APP_PATH . '/models/Pendaftaran.php';
 require_once APP_PATH . '/models/Badge.php';
+require_once APP_PATH . '/models/Sertifikat.php';
 require_once APP_PATH . '/models/Quiz.php';
+require_once APP_PATH . '/models/Transaksi.php';
 
 // Load all controllers (file paths, not class names)
 require_once APP_PATH . '/controllers/HomeController.php';
 require_once APP_PATH . '/controllers/AuthController.php';
 require_once APP_PATH . '/controllers/Admin/DashboardController.php';
 require_once APP_PATH . '/controllers/Admin/UserController.php';
+require_once APP_PATH . '/controllers/AdminCourseController.php';
+require_once APP_PATH . '/controllers/AdminCategoryController.php';
+require_once APP_PATH . '/controllers/AdminEnrollmentController.php';
+require_once APP_PATH . '/controllers/AdminBadgeController.php';
+require_once APP_PATH . '/controllers/AdminCertificateController.php';
 require_once APP_PATH . '/controllers/Pengajar/DashboardController.php';
+require_once APP_PATH . '/controllers/Pengajar/CourseController.php';
+require_once APP_PATH . '/controllers/Pengajar/ModuleController.php';
 require_once APP_PATH . '/controllers/Pengajar/QuizController.php';
 require_once APP_PATH . '/controllers/Peserta/DashboardController.php';
 require_once APP_PATH . '/controllers/Peserta/CourseController.php';
